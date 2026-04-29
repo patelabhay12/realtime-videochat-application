@@ -1,210 +1,98 @@
-/* *{
-    margin: 0;
-    padding: 0;
-}
 body{
-    height: 100vh;
-    width: 100vw;
-    background-color: #4158D0;
-    background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+ margin:0;
+ font-family:Inter,sans-serif;
+ background:#0f172a;
+ color:white;
 }
 
-.lobby-main{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-top: 4rem;
+.meeting-lobby{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:40px;
 }
 
-
-form{
-    height: 350px;
-    width: 350px;
-    border: 1px solid gray;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding-top: 2rem;
-    gap: 1rem;
-    background-color: #8EC5FC;
-    background-image: linear-gradient(62deg, #8EC5FC 0%, #E0C3FC 100%);
-    box-shadow: rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px, rgba(17, 17, 26, 0.1) 0px 24px 80px;
-    border-radius: 10px;
+.hero{
+ text-align:center;
+ margin-bottom:50px;
 }
 
-
-
-
-.input-div {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
+.hero h1{
+ font-size:56px;
+ margin-bottom:12px;
 }
 
-.input-div input{
-    padding: 0.5rem;
-    outline: none;
-}
-.input-div label{
-    font-size:1.5rem;
+.hero p{
+ opacity:.8;
+ font-size:20px;
 }
 
-.btn{
-    cursor: pointer;
-    padding: 0.5rem 2rem;
-    background-color: black;
-    color: white;
-   border: none;
-   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
-} */
-
-
-@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
-*{
-  margin: 0;
-  padding: 0;
-  outline: none;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
-}
-body{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 10px;
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(115deg, #56d8e4 10%, #9f01ea 90%);
-}
-.container{
-  max-width: 800px;
-  background: #fff;
-  width: 800px;
-  padding: 25px 40px 10px 40px;
-  box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-}
-.container .text{
-  text-align: center;
-  font-size: 41px;
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
-  background: -webkit-linear-gradient(right, #56d8e4, #9f01ea, #56d8e4, #9f01ea);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.container form{
-  padding: 30px 0 0 0;
-}
-.container form .form-row{
-  display: flex;
-  margin: 32px 0;
-}
-form .form-row .input-data{
-  width: 100%;
-  height: 40px;
-  margin: 0 20px;
-  position: relative;
-}
-form .form-row .textarea{
-  height: 70px;
-}
-.input-data input,
-.textarea textarea{
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: none;
-  font-size: 17px;
-  border-bottom: 2px solid rgba(0,0,0, 0.12);
-}
-.input-data input:focus ~ label, .textarea textarea:focus ~ label,
-.input-data input:valid ~ label, .textarea textarea:valid ~ label{
-  transform: translateY(-20px);
-  font-size: 14px;
-  color: #3498db;
-}
-.textarea textarea{
-  resize: none;
-  padding-top: 10px;
-}
-.input-data label{
-  position: absolute;
-  pointer-events: none;
-  bottom: 10px;
-  font-size: 16px;
-  transition: all 0.3s ease;
-}
-.textarea label{
-  width: 100%;
-  bottom: 40px;
-  background: #fff;
-}
-.input-data .underline{
-  position: absolute;
-  bottom: 0;
-  height: 2px;
-  width: 100%;
-}
-.input-data .underline:before{
-  position: absolute;
-  content: "";
-  height: 2px;
-  width: 100%;
-  background: #3498db;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s ease;
-}
-.input-data input:focus ~ .underline:before,
-.input-data input:valid ~ .underline:before,
-.textarea textarea:focus ~ .underline:before,
-.textarea textarea:valid ~ .underline:before{
-  transform: scale(1);
+.card-grid{
+ display:grid;
+ grid-template-columns:repeat(
+ auto-fit,
+ minmax(360px,1fr)
+ );
+ gap:30px;
+ width:100%;
+ max-width:900px;
 }
 
-
-.main-btn{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.btn-submit{
-    padding: 0.5rem 1.5rem;
-    color: white;
-    background-color: black;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
+.card{
+ background:#1e293b;
+ padding:35px;
+ border-radius:20px;
+ box-shadow:
+ 0 8px 30px rgba(0,0,0,.35);
 }
 
-@media (max-width: 700px) {
-  .container .text{
-    font-size: 30px;
-  }
-  .container form{
-    padding: 10px 0 0 0;
-  }
-  .container form .form-row{
-    display: block;
-  }
-  form .form-row .input-data{
-    margin: 35px 0!important;
-  }
-  .submit-btn .input-data{
-    width: 40%!important;
-  }
+.card h2{
+ margin-bottom:25px;
 }
 
+input{
+ width:100%;
+ padding:16px;
+ margin-bottom:18px;
+ border:none;
+ border-radius:12px;
+ font-size:16px;
+}
 
+button{
+ width:100%;
+ padding:16px;
+ border:none;
+ border-radius:12px;
+ font-weight:600;
+ cursor:pointer;
+}
 
+button:not(.secondary){
+ background:#2563eb;
+ color:white;
+}
 
+.secondary{
+ margin-top:15px;
+ background:#334155;
+ color:white;
+}
 
+button:hover{
+ opacity:.95;
+}
 
+.resume-box{
+ margin-top:35px;
+ width:300px;
+}
 
-
-
-
-
+.error{
+ margin-top:25px;
+ background:#dc2626;
+ padding:15px 25px;
+ border-radius:12px;
+}

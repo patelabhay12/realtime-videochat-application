@@ -1,23 +1,100 @@
-# Getting Started with Create React App
+# Real-Time Video Chat Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A 1-on-1 real-time video/audio calling application using WebRTC and Socket.IO.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Create and join video chat rooms
+- Real-time video and audio communication
+- WebRTC peer-to-peer connection
+- Socket.IO signaling
+- Responsive UI
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend:** React, React Router, Socket.IO Client, React Player
+- **Backend:** Node.js, Express, Socket.IO
+- **WebRTC:** Peer-to-peer video/audio
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Setup Instructions
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd RealTimeVideoChat_Application
+   ```
+
+2. **Install backend dependencies**
+   ```bash
+   cd server
+   npm install
+   ```
+
+3. **Install frontend dependencies**
+   ```bash
+   cd ../video-chat
+   npm install
+   ```
+
+### Running the Application
+
+1. **Start the backend server**
+   ```bash
+   cd server
+   node index.js
+   ```
+   The server will run on http://localhost:8000
+
+2. **Start the frontend**
+   ```bash
+   cd video-chat
+   npm start
+   ```
+   The app will open at http://localhost:3000
+
+### Usage
+
+1. Open the app in two browser tabs/windows
+2. In the first tab, enter your email and click "Create Room"
+3. Copy the generated Room ID
+4. In the second tab, enter your email and the Room ID, then click "Join Room"
+5. Once both users are in the room, click "Start Call" to begin video chat
+6. Click "End Call" to terminate the call
+
+## API Endpoints
+
+- `POST /create-room` - Create a new room
+- `POST /join-room` - Join an existing room
+
+## Socket Events
+
+- `join-room` - Join a room
+- `offer` - Send WebRTC offer
+- `answer` - Send WebRTC answer
+- `ice-candidate` - Send ICE candidates
+- `end-call` - End the call
+
+## Edge Cases Handled
+
+- Invalid room joins
+- Room full (max 2 users)
+- User disconnect during call
+- Call cleanup on disconnect
+
+## Future Enhancements
+
+- Screen sharing
+- Chat messaging
+- Call history
+- TURN server integration
+- Deployment
 
 ### `npm run build`
 

@@ -1,15 +1,17 @@
 {
   "dependencies": {
-    "socket.io": "^4.7.1"
+    "cors": "^2.8.6",
+    "express": "^4.22.1",
+    "socket.io": "^4.8.3",
+    "uuid": "^9.0.1"
   },
   "name": "server",
   "version": "1.0.0",
   "description": "video-chat-app",
   "main": "index.js",
-  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "npm start"
+    "start": "node index.js"
   },
   "author": "Abhay Patel",
   "license": "ISC"

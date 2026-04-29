@@ -1,35 +1,229 @@
 *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#0f172a;
 }
 
 
-.room-main{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding-top: 3rem;
+.meeting-shell{
+height:100vh;
+display:flex;
+flex-direction:column;
+background:#111827;
+color:white;
 }
 
-.room-top{
-    display: grid;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap:0.5rem;
+
+/* top bar */
+
+.meeting-header{
+height:72px;
+padding:0 28px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid rgba(
+255,255,255,.08
+);
+background:#111827;
 }
 
-.buttons{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
+.meeting-left{
+display:flex;
+gap:16px;
+align-items:center;
 }
-.screen{
-    display: grid;
-    grid-template-columns:50% 50%;
+
+.meeting-left h2{
+font-size:22px;
+}
+
+.meeting-code{
+background:#1f2937;
+padding:8px 14px;
+border-radius:12px;
+font-size:14px;
+}
+
+.status-pill{
+padding:10px 18px;
+border-radius:999px;
+font-weight:600;
+}
+
+.status-pill.waiting{
+background:#374151;
+}
+
+.status-pill.connecting{
+background:#92400e;
+}
+
+.status-pill.connected{
+background:#166534;
+}
+
+.invite-btn{
+border:none;
+background:#2563eb;
+color:white;
+padding:12px 18px;
+border-radius:12px;
+cursor:pointer;
+}
+
+
+
+/* stage */
+
+.stage{
+flex:1;
+position:relative;
+padding:30px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+
+.remote-stage{
+width:100%;
+height:100%;
+max-width:1400px;
+background:#000;
+border-radius:24px;
+overflow:hidden;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.remote-video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+
+.empty-state{
+text-align:center;
+opacity:.85;
+}
+
+.empty-state h2{
+font-size:34px;
+margin-bottom:12px;
+}
+
+
+
+/* local preview */
+
+.self-preview{
+position:absolute;
+right:50px;
+bottom:120px;
+width:300px;
+height:180px;
+background:black;
+border-radius:20px;
+overflow:hidden;
+box-shadow:
+0 10px 35px rgba(0,0,0,.4);
+border:2px solid rgba(
+255,255,255,.08
+);
+}
+
+.local-video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+
+
+/* bottom controls */
+
+.controls-bar{
+height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:18px;
+background:#111827;
+border-top:1px solid rgba(
+255,255,255,.08
+);
+}
+
+.control-btn{
+width:82px;
+height:82px;
+border:none;
+border-radius:50%;
+background:#1f2937;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-size:22px;
+cursor:pointer;
+gap:6px;
+}
+
+.control-btn span{
+font-size:12px;
+}
+
+.control-btn:hover{
+transform:scale(1.04);
+}
+
+.leave-call{
+background:#dc2626;
+color:white;
+border:none;
+padding:18px 28px;
+border-radius:18px;
+font-weight:700;
+cursor:pointer;
+}
+
+.leave-call:hover{
+opacity:.92;
+}
+
+
+
+/* mobile */
+
+@media(max-width:900px){
+
+.self-preview{
+width:180px;
+height:110px;
+right:20px;
+bottom:110px;
+}
+
+.controls-bar{
+gap:10px;
+flex-wrap:wrap;
+height:auto;
+padding:20px;
+}
+
+.control-btn{
+width:65px;
+height:65px;
+}
+
 }
